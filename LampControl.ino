@@ -22,13 +22,13 @@ void updateSets()
       #endif
 }
 
-// включить/выключить лампу; во время работающего "рассвета" любая команда питания гасит рассвет
+// включить/выключить лампу; пока горит "рассвет" (и после окна будильника) любая команда питания гасит рассвет
 void lampSetPower(bool on)
 {
   if (dawnFlag)
   {
     manualOff = true;
-    dawnFlag = false;
+    dawnStop();
     FastLED.setBrightness(modes[currentMode].Brightness);
     changePower();
     return;
@@ -258,7 +258,8 @@ void lampSetTimezone(int16_t offset, uint8_t dst)
   clockApply();
 }
 
-// сработал таймер выключения; рассвет он не прерывает, лампа останется выключенной после него
+// сработал таймер выключения; рассвет он не прерывает, лампа останется выключенной после него,
+// если в «После рассвета» не выбрано включение эффекта
 void lampSleepTimerFired()
 {
   if (dawnFlag)

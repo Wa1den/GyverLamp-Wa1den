@@ -47,6 +47,8 @@ DB_KEYS(kk,
     current_mode,                                           // номер текущего эффекта
     button_enabled,                                         // признак "кнопка разблокирована"
     dawn_mode,                                              // время до "рассвета" (номер опции в списке)
+    dawn_bri,                                               // яркость, до которой разгорается рассвет (1-255)
+    dawn_end,                                               // после рассвета: 0 - погаснуть за 30 с, 1 - погаснуть за время рассвета, 2 - гореть до команды, 3 - включить эффект
     rnd_cycle_on,                                           // вкл/выкл случайных настроек эффектов в режиме Цикл (ключи в DB_KEYS - глобальные имена, поэтому имя не совпадает с переменной random_on)
     btn_sleep_time,                                         // время таймера сна, устанавливаемого двойным кликом кнопки, минуты (имя не совпадает с переменной button_sleep_time)
     running_text,                                           // текст эффекта Бегущая строка
@@ -229,6 +231,8 @@ class Storage
       db.init(kk::esp_mode, (uint8_t)ESP_MODE);
       db.init(kk::lamp_on, false);
       db.init(kk::dawn_mode, (uint8_t)0);
+      db.init(kk::dawn_bri, (uint8_t)200);
+      db.init(kk::dawn_end, (uint8_t)0);
       db.init(kk::current_mode, (uint8_t)0);
       db.init(kk::button_enabled, true);
       #ifdef RANDOM_SETTINGS_IN_CYCLE_MODE
